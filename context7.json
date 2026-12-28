@@ -1,7 +1,7 @@
 {
   "$schema": "https://context7.com/schema/context7.json",
   "projectTitle": "OHQS Hardscape, Irrigation & Stucco Adaptive Scope Studio",
-  "description": "Zero-dependency, zero-cookie, zero-fetch client-side Retaining Wall, Sprinkler/Irrigation, Stucco Repair & Hardscape Adaptive Scope Studio powered by OHQS v1.15.0 (87/87 published adaptive trade packs, 85 5-module packs, and 77 flagship municipal .gov permit overlays across 45 U.S. states + DC / 63 cities) with pure-math sizing and 1-tap Send to Any Contractor exports.",
+  "description": "Zero-dependency, zero-cookie, zero-fetch client-side Retaining Wall, Sprinkler/Irrigation, Stucco Repair & Hardscape Adaptive Scope Studio powered by OHQS v1.16.0 (91/91 published adaptive trade packs, 89 5-module packs, and 77 flagship municipal .gov permit overlays across 45 U.S. states + DC / 63 cities) with pure-math sizing and 1-tap Send to Any Contractor exports.",
   "folders": ["site", "scripts", "tests"],
   "excludeFolders": [".git", ".github"],
   "rules": [

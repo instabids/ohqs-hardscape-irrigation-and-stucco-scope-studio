@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use ohqs-hardscape-irrigation-and-stucco-scope-studio in your software, documentation, or research, please cite it using this metadata."
 title: "OHQS Hardscape, Irrigation & Stucco Adaptive Scope Studio"
 type: software
-version: "1.0.0"
+version: "1.1.0"
 date-released: "2026-12-28"
 license: MIT
 repository-code: "https://github.com/instabids/ohqs-hardscape-irrigation-and-stucco-scope-studio"
