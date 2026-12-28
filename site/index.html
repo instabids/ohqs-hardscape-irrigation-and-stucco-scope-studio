@@ -1,0 +1,585 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>OHQS Hardscape, Irrigation &amp; Stucco Adaptive Scope Studio — OHQS v1.15.0</title>
+    <meta
+      name="description"
+      content="Zero-dependency, zero-cookie, zero-fetch client-side Retaining Wall, Sprinkler/Irrigation, Stucco Repair &amp; Hardscape Adaptive Scope Studio powered by OHQS v1.15.0 (87/87 published adaptive trade packs, 85 5-module packs, 77 municipal .gov overlays across 45 U.S. states + DC / 63 cities) with 1-tap Send to Any Contractor exports."
+    />
+    <style>
+      :root {
+        --bg: #f8fafc;
+        --surface: #ffffff;
+        --ink: #0f172a;
+        --muted: #475569;
+        --border: #e2e8f0;
+        --accent: #0f766e;
+        --warn-bg: #fffbeb;
+        --warn-border: #f59e0b;
+        --warn-ink: #78350f;
+      }
+      * { box-sizing: border-box; }
+      body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.55; }
+      header.hero { background: #0f172a; color: #f8fafc; padding: 2.1rem 1.25rem 1.9rem; }
+      .wrap { max-width: 1120px; margin: 0 auto; }
+      .eyebrow { margin: 0 0 0.35rem; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em; color: #5eead4; font-weight: 700; }
+      h1 { margin: 0 0 0.6rem; font-size: 1.85rem; letter-spacing: -0.02em; }
+      .lead { margin: 0 0 0.85rem; color: #e2e8f0; max-width: 82ch; font-size: 0.98rem; }
+      .links { display: flex; flex-wrap: wrap; gap: 0.55rem; }
+      .links a { display: inline-block; padding: 0.44rem 0.85rem; border-radius: 8px; text-decoration: none; font-size: 0.85rem; font-weight: 600; background: #1e293b; color: #f8fafc; border: 1px solid #334155; }
+      .links a.primary { background: #14b8a6; border-color: #14b8a6; color: #042f2e; }
+      main { padding: 1.5rem 1.25rem 3rem; }
+      .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 0.8rem; margin-bottom: 1.25rem; }
+      .stat { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 0.85rem 1rem; }
+      .stat strong { display: block; font-size: 1.35rem; }
+      .stat span { font-size: 0.8rem; color: var(--muted); }
+      .card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 1.25rem; margin-top: 1.15rem; }
+      .card h2 { margin: 0 0 0.35rem; font-size: 1.2rem; }
+      .sub { margin: 0 0 0.85rem; font-size: 0.88rem; color: var(--muted); }
+      .pill-group { display: flex; flex-wrap: wrap; gap: 0.45rem; margin: 0.55rem 0 0.9rem; }
+      button.pill { border: 1px solid #cbd5e1; background: #fff; color: #1e293b; border-radius: 999px; padding: 0.34rem 0.72rem; font-size: 0.8rem; cursor: pointer; font-weight: 600; }
+      button.pill.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+      .toolbar { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; margin: 0.65rem 0 0.9rem; }
+      select, input[type="number"], input[type="text"] { padding: 0.46rem 0.68rem; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 0.88rem; background: #fff; color: var(--ink); }
+      button.btn { border: 1px solid #cbd5e1; background: #fff; color: #0f172a; border-radius: 8px; padding: 0.46rem 0.85rem; font-size: 0.85rem; font-weight: 600; cursor: pointer; }
+      button.btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+      .badge { display: inline-block; border-radius: 6px; padding: 0.16rem 0.52rem; font-size: 0.76rem; font-weight: 700; margin-right: 0.35rem; background: #e2e8f0; color: #1e293b; }
+      .badge.light { background: #dcfce7; color: #166534; }
+      .badge.standard { background: #e0f2fe; color: #075985; }
+      .badge.heavy { background: #fef3c7; color: #92400e; }
+      .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; }
+      .box { background: #f8fafc; border: 1px solid var(--border); border-radius: 10px; padding: 0.9rem 1rem; }
+      .box h3 { margin: 0 0 0.4rem; font-size: 0.95rem; }
+      .box ul { margin: 0.25rem 0 0; padding-left: 1.15rem; font-size: 0.87rem; }
+      .box li { margin: 0.22rem 0; }
+      .notice { background: var(--warn-bg); border: 1px solid var(--warn-border); color: var(--warn-ink); border-radius: 10px; padding: 0.75rem 0.95rem; font-size: 0.85rem; margin: 0.65rem 0; }
+      .calc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(215px, 1fr)); gap: 0.75rem; }
+      .calc-card { background: #f8fafc; border: 1px solid var(--border); border-radius: 10px; padding: 0.85rem; }
+      .calc-card label { display: block; font-size: 0.76rem; color: var(--muted); margin-top: 0.35rem; }
+      .calc-card input { width: 100%; margin-top: 0.15rem; }
+      .calc-out { margin-top: 0.55rem; font-weight: 700; font-size: 0.86rem; color: var(--accent); }
+      table { width: 100%; border-collapse: collapse; font-size: 0.85rem; margin-top: 0.6rem; }
+      th, td { border: 1px solid var(--border); padding: 0.48rem 0.6rem; text-align: left; }
+      th { background: #f1f5f9; }
+      footer { margin-top: 2rem; padding-top: 1rem; border-top: 1px solid var(--border); font-size: 0.83rem; color: var(--muted); }
+      footer a { color: var(--accent); }
+      @media print { header.hero, .no-print, footer { display: none !important; } body { background: #fff; } .card { border: 1px solid #94a3b8; break-inside: avoid; } }
+    </style>
+  </head>
+  <body>
+    <header class="hero">
+      <div class="wrap">
+        <p class="eyebrow">InstaBids Open Source · OHQS v1.15.0 · Zero Storage · Zero Fetch</p>
+        <h1>Hardscape, Irrigation &amp; Stucco Adaptive Scope Studio</h1>
+        <p class="lead">
+          Build one written contractor scope across the complete Wave 23 Retaining Wall, Sprinkler System Installation, Sprinkler System Repair, and Stucco Repair trade packs — plus companion drainage, concrete, turf, and all 87/87 OHQS v1.15.0 adaptive packs and 77 flagship municipal <code>.gov</code> permit overlays across 45 U.S. states + DC (63 cities, incl. Phoenix, AZ &amp; Tampa, FL). Automatically hides permit clutter on light service jobs (such as <code>sprinkler_system.repair</code>) and exports 1-tap offline <strong>Send to Any Contractor</strong> packets for anonymous <code>Bidder A / Bidder B / Bidder C</code> comparisons.
+        </p>
+        <div class="links">
+          <a class="primary" href="https://instabids.ai/us/scope-checklists/contractor-bid-sheet-builder" rel="nofollow noopener noreferrer">Live Bid-Sheet Builder</a>
+          <a href="https://instabids.ai/us/tools/contractor-written-scope-and-change-order-builder" rel="nofollow noopener noreferrer">Scope &amp; Change-Order Builder</a>
+          <a href="https://instabids.ai/us/building-permits" rel="nofollow noopener noreferrer">U.S. Permit Hub</a>
+          <a href="https://instabids.ai/us/scope-checklists/coverage" rel="nofollow noopener noreferrer">OHQS Coverage Matrix</a>
+          <a href="https://github.com/instabids/ohqs-hardscape-irrigation-and-stucco-scope-studio" rel="noopener noreferrer">GitHub Repo</a>
+          <a href="https://instabids.github.io/" rel="noopener noreferrer">Open Source Hub</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <section class="stats no-print" aria-label="OHQS v1.15.0 bundled counts">
+        <div class="stat"><strong>87 / 85</strong><span>OHQS v1.15.0 Adaptive Forms / 5-Module Packs</span></div>
+        <div class="stat"><strong>77 / 63</strong><span>Flagship .gov Overlays (45 States + DC / 63 Cities)</span></div>
+        <div class="stat"><strong>Wave 23 Live</strong><span>Retaining Wall · Sprinklers · Stucco · Drainage</span></div>
+        <div class="stat"><strong>Bidder A / B / C</strong><span>Pre-Pick Anonymity · Zero Prices · Zero Cookies</span></div>
+      </section>
+
+      <section class="card">
+        <h2>1. Pick a Hardscape, Irrigation, Stucco, or Residential Trade Scope (87 OHQS v1.15.0 Packs)</h2>
+        <p class="sub">
+          Inspect <code>complexity_tier</code> and <code>permit_relevance</code> metadata: structural retaining walls (<code>retaining_wall.installation</code>, <code>heavy</code>/<code>typical</code>) automatically load dated municipal <code>.gov</code> permit checklists, whereas light sprinkler head/valve repairs (<code>sprinkler_system.repair</code>, <code>light</code>/<code>none</code>) streamline out permit clutter with a 1-tap override.
+        </p>
+        <div class="no-print">
+          <div style="font-size:0.78rem;font-weight:700;color:var(--muted);text-transform:uppercase;">Wave 23 Hardscape, Irrigation &amp; Stucco Quick-Picks</div>
+          <div id="wave23-pills" class="pill-group"></div>
+          <div style="font-size:0.78rem;font-weight:700;color:var(--muted);text-transform:uppercase;">Companion Drainage, Concrete &amp; Exterior Quick-Picks</div>
+          <div id="exterior-pills" class="pill-group"></div>
+        </div>
+        <div class="toolbar no-print">
+          <label for="pack-select" style="font-size:0.84rem;font-weight:600;">All 87 Packs:</label>
+          <select id="pack-select" aria-label="Select any of the 87 OHQS v1.15.0 packs"></select>
+          <label for="project-title" style="font-size:0.84rem;font-weight:600;">Project Label:</label>
+          <input id="project-title" type="text" placeholder="Hardscape, irrigation, or stucco scope (no PII)" size="32" />
+          <button type="button" id="btn-print" class="btn primary">Send to Any Contractor: Print / PDF</button>
+          <button type="button" id="btn-md" class="btn">Download Markdown (.md)</button>
+          <button type="button" id="btn-csv" class="btn">Download CSV (.csv)</button>
+          <button type="button" id="btn-json" class="btn">Download JSON (.json)</button>
+        </div>
+        <div id="pack-badges" style="margin-bottom:0.5rem;"></div>
+        <div id="pack-summary" style="font-size:0.86rem;color:var(--muted);margin-bottom:0.75rem;"></div>
+        <div class="grid2">
+          <div class="box">
+            <h3>Included Scope Line Items</h3>
+            <ul id="scope-list"></ul>
+          </div>
+          <div class="box">
+            <h3>Explicit Exclusions &amp; Clarifications</h3>
+            <ul id="excl-list"></ul>
+          </div>
+          <div class="box">
+            <h3>Site Measurements &amp; Material Variants</h3>
+            <ul id="meas-list"></ul>
+          </div>
+          <div class="box">
+            <h3>Safe Photo Documentation (§3.5 Ground-Level / Dry-Footing)</h3>
+            <ul id="photo-list"></ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="card no-print">
+        <h2>2. Pure-Math Retaining Wall, Sprinkler, Stucco &amp; Drainage Sizing Strip (Zero Invented Prices)</h2>
+        <p class="sub">Deterministic physical sizing helpers to attach real dimensions and material quantities to your contractor RFP.</p>
+        <div class="calc-grid">
+          <div class="calc-card">
+            <strong>Retaining Wall Block &amp; Base Gravel</strong>
+            <label>Wall Length (ft)<input id="w-len" type="number" min="4" step="2" value="40" /></label>
+            <label>Exposed Height (ft)<input id="w-hgt" type="number" min="1" step="0.5" value="3.5" /></label>
+            <div id="out-wall" class="calc-out"></div>
+          </div>
+          <div class="calc-card">
+            <strong>Sprinkler Zone GPM &amp; Head Layout</strong>
+            <label>Irrigated Turf Area (sq ft)<input id="s-sqft" type="number" min="100" step="100" value="3000" /></label>
+            <label>Flow Capacity (GPM / zone)<input id="s-gpm" type="number" min="4" step="1" value="10" /></label>
+            <div id="out-sprinkler" class="calc-out"></div>
+          </div>
+          <div class="calc-card">
+            <strong>Stucco 3-Coat Patch / Wall Bags</strong>
+            <label>Repair Wall Area (sq ft)<input id="st-sqft" type="number" min="10" step="10" value="250" /></label>
+            <label>Thickness (inches)<input id="st-thk" type="number" min="0.25" step="0.125" value="0.875" /></label>
+            <div id="out-stucco" class="calc-out"></div>
+          </div>
+          <div class="calc-card">
+            <strong>Drainage Trench Gravel &amp; Pipe</strong>
+            <label>Trench Length (ft)<input id="d-len" type="number" min="5" step="5" value="50" /></label>
+            <label>Depth (in, 12 in wide)<input id="d-dep" type="number" min="6" step="2" value="18" /></label>
+            <div id="out-drain" class="calc-out"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card" id="permit-section">
+        <h2>3. Adaptive Municipal .gov Permit Reference (77 Overlays · 45 States + DC · 63 Cities)</h2>
+        <div id="adaptive-banner" class="notice" style="display:none;"></div>
+        <div id="permit-controls" class="toolbar no-print">
+          <label for="overlay-select" style="font-size:0.84rem;font-weight:600;">Select Municipal Overlay:</label>
+          <select id="overlay-select" aria-label="Select one of 77 municipal permit overlays"></select>
+        </div>
+        <div id="permit-host"></div>
+      </section>
+
+      <section class="card">
+        <h2>4. Anonymous Three-Bid Comparison Matrix (Pre-Pick Anonymity)</h2>
+        <p class="sub">
+          Homeowners anywhere in the US can post a job; once you send it, InstaBids finds contractors to bid on it. Keep bidder identities hidden until you pick a written bid.
+        </p>
+        <table>
+          <thead>
+            <tr>
+              <th>Scope Check Item</th>
+              <th>Bidder A</th>
+              <th>Bidder B</th>
+              <th>Bidder C</th>
+            </tr>
+          </thead>
+          <tbody id="bid-matrix-body"></tbody>
+        </table>
+      </section>
+
+      <footer>
+        Studio code: <strong>MIT License</strong>. Bundled OHQS v1.15.0 packs &amp; municipal `.gov` overlays: <strong>CC BY 4.0</strong> by
+        <strong>InstaBids Labs, Inc.</strong> (<a href="https://instabids.ai" rel="nofollow noopener noreferrer">instabids.ai</a>).
+        Informational public-record summaries only — not legal advice. InstaBids does not check, verify, or require contractor licenses or insurance.
+      </footer>
+    </main>
+
+    <script src="./hardscape-data.js"></script>
+    <script>
+      (function () {
+        const DATA = window.OHQS_HARDSCAPE_DATA;
+        const WAVE23_PIDS = [
+          "retaining_wall.installation",
+          "sprinkler_system.installation",
+          "sprinkler_system.repair",
+          "stucco.repair"
+        ];
+        const EXTERIOR_PIDS = [
+          "french_drain.installation",
+          "concrete_leveling.repair",
+          "artificial_turf.installation",
+          "lawn_mowing.maintenance",
+          "fence.installation",
+          "asphalt_driveway.replacement"
+        ];
+
+        const tradesById = new Map(DATA.trades.map((t) => [t.pack_id, t]));
+        const state = {
+          packId: "retaining_wall.installation",
+          overlayId: "az-phoenix__work-exempt-from-permit-building-and-electrical",
+          showPermitsOverride: false
+        };
+
+        const el = (id) => document.getElementById(id);
+        const clear = (node) => { while (node.firstChild) node.removeChild(node.firstChild); };
+
+        function addListItems(ul, items, fallback) {
+          clear(ul);
+          const list = items && items.length ? items : [fallback];
+          list.forEach((txt) => {
+            const li = document.createElement("li");
+            li.textContent = txt;
+            ul.appendChild(li);
+          });
+        }
+
+        function renderPills(containerId, pids) {
+          const host = el(containerId);
+          clear(host);
+          pids.forEach((pid) => {
+            if (!tradesById.has(pid)) return;
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "pill" + (state.packId === pid ? " active" : "");
+            btn.textContent = pid;
+            btn.addEventListener("click", () => {
+              state.packId = pid;
+              state.showPermitsOverride = false;
+              el("pack-select").value = pid;
+              renderAll();
+            });
+            host.appendChild(btn);
+          });
+        }
+
+        function computeGeometry() {
+          const wLen = Math.max(4, Number(el("w-len").value) || 40);
+          const wHgt = Math.max(1, Number(el("w-hgt").value) || 3.5);
+          const wallFaceSqft = Math.round(wLen * wHgt * 10) / 10;
+          const blocksEst = Math.ceil((wallFaceSqft / 0.67) * 1.1);
+          const baseCuyd = Math.round(((wLen * 2.0 * 0.5) / 27) * 100) / 100;
+          el("out-wall").textContent = wallFaceSqft + " face sq ft · " + blocksEst + " blocks (+10%) · " + baseCuyd + " cu yd base gravel";
+
+          const sSqft = Math.max(100, Number(el("s-sqft").value) || 3000);
+          const sGpm = Math.max(4, Number(el("s-gpm").value) || 10);
+          const headsEst = Math.max(4, Math.ceil(sSqft / 225));
+          const totalGpm = Math.round(headsEst * 1.5 * 10) / 10;
+          const zonesMin = Math.max(1, Math.ceil(totalGpm / sGpm));
+          el("out-sprinkler").textContent = headsEst + " heads (15 ft grid) · " + zonesMin + " zones (min at " + sGpm + " GPM)";
+
+          const stSqft = Math.max(10, Number(el("st-sqft").value) || 250);
+          const stThk = Math.max(0.25, Number(el("st-thk").value) || 0.875);
+          const stuccoCuft = Math.round((stSqft * (stThk / 12)) * 100) / 100;
+          const bags80 = Math.ceil((stuccoCuft / 0.65) * 1.1);
+          el("out-stucco").textContent = stuccoCuft + " cu ft · " + bags80 + " bags (80 lb stucco mix, +10%)";
+
+          const dLen = Math.max(5, Number(el("d-len").value) || 50);
+          const dDep = Math.max(6, Number(el("d-dep").value) || 18);
+          const cuyd = Math.round(((dLen * 1.0 * (dDep / 12)) / 27) * 1000) / 1000;
+          const tons = Math.round(cuyd * 1.4 * 100) / 100;
+          el("out-drain").textContent = cuyd + " cu yd gravel · " + tons + " tons · " + dLen + " ft 4-in perforated pipe";
+
+          return {
+            retaining_wall_face_sqft: wallFaceSqft,
+            retaining_wall_blocks_est: blocksEst,
+            retaining_wall_base_gravel_cuyd: baseCuyd,
+            sprinkler_heads_est: headsEst,
+            sprinkler_zones_min: zonesMin,
+            stucco_cuft: stuccoCuft,
+            stucco_bags_80lb: bags80,
+            drain_gravel_cuyd: cuyd,
+            drain_gravel_tons: tons,
+            drain_pipe_ft: dLen
+          };
+        }
+
+        function renderPermits(trade) {
+          const isLightNoPermit = trade.complexity_tier === "light" || trade.permit_relevance === "none";
+          const banner = el("adaptive-banner");
+          const controls = el("permit-controls");
+          const host = el("permit-host");
+          clear(banner);
+          clear(host);
+
+          if (isLightNoPermit && !state.showPermitsOverride) {
+            banner.style.display = "block";
+            const msg = document.createElement("span");
+            msg.textContent = "Streamlined light/low-permit scope (" + trade.pack_id + " · complexity_tier=" + trade.complexity_tier + ", permit_relevance=" + trade.permit_relevance + "): municipal permit checklists are hidden by default. ";
+            const toggleBtn = document.createElement("button");
+            toggleBtn.type = "button";
+            toggleBtn.className = "btn";
+            toggleBtn.textContent = "Show all 77 municipal overlays";
+            toggleBtn.addEventListener("click", () => {
+              state.showPermitsOverride = true;
+              renderPermits(trade);
+            });
+            banner.appendChild(msg);
+            banner.appendChild(toggleBtn);
+            controls.style.display = "none";
+            return;
+          }
+
+          banner.style.display = isLightNoPermit ? "block" : "none";
+          if (isLightNoPermit) {
+            const msg = document.createElement("span");
+            msg.textContent = "Showing all 77 municipal overlays (override active for " + trade.pack_id + "). ";
+            const hideBtn = document.createElement("button");
+            hideBtn.type = "button";
+            hideBtn.className = "btn";
+            hideBtn.textContent = "Re-hide permit section";
+            hideBtn.addEventListener("click", () => {
+              state.showPermitsOverride = false;
+              renderPermits(trade);
+            });
+            banner.appendChild(msg);
+            banner.appendChild(hideBtn);
+          }
+          controls.style.display = "flex";
+
+          const ov = DATA.overlays.find((o) => o.overlay_id === state.overlayId) || DATA.overlays[0];
+          const box = document.createElement("div");
+          box.className = "box";
+
+          const h3 = document.createElement("h3");
+          h3.textContent = ov.city + ", " + ov.state + " — " + ov.ordinance_or_packet;
+          box.appendChild(h3);
+
+          const meta = document.createElement("p");
+          meta.style.fontSize = "0.84rem";
+          meta.style.color = "#475569";
+          meta.textContent = ov.local_building_department + " · Checked " + ov.checked_on + " · Overlay ID: " + ov.overlay_id;
+          box.appendChild(meta);
+
+          const sumP = document.createElement("p");
+          sumP.style.fontSize = "0.88rem";
+          sumP.textContent = ov.permit_required_summary_en;
+          box.appendChild(sumP);
+
+          if (ov.submittal_checklist && ov.submittal_checklist.length) {
+            const sh = document.createElement("strong");
+            sh.textContent = "Submittal Checklist:";
+            box.appendChild(sh);
+            const ul = document.createElement("ul");
+            ov.submittal_checklist.forEach((item) => {
+              const li = document.createElement("li");
+              li.textContent = item;
+              ul.appendChild(li);
+            });
+            box.appendChild(ul);
+          }
+
+          const srcP = document.createElement("p");
+          srcP.style.fontSize = "0.82rem";
+          srcP.style.marginTop = "0.6rem";
+          const srcLbl = document.createElement("strong");
+          srcLbl.textContent = "Official Sources: ";
+          srcP.appendChild(srcLbl);
+          ov.source_urls.forEach((u, idx) => {
+            if (idx > 0) srcP.appendChild(document.createTextNode(" · "));
+            const a = document.createElement("a");
+            a.href = u;
+            a.target = "_blank";
+            a.rel = "noopener noreferrer";
+            a.textContent = u;
+            srcP.appendChild(a);
+          });
+          box.appendChild(srcP);
+
+          const disc = document.createElement("div");
+          disc.className = "notice";
+          disc.textContent = ov.public_disclaimer;
+          box.appendChild(disc);
+
+          host.appendChild(box);
+        }
+
+        function buildExportObject() {
+          const trade = tradesById.get(state.packId);
+          const ov = DATA.overlays.find((o) => o.overlay_id === state.overlayId) || DATA.overlays[0];
+          const isLightNoPermit = trade.complexity_tier === "light" || trade.permit_relevance === "none";
+          return {
+            standard: "OHQS v1.15.0",
+            project_label: (el("project-title").value || "").trim() || ("Written Scope — " + trade.pack_id),
+            pack_id: trade.pack_id,
+            job_mode: trade.job_mode,
+            complexity_tier: trade.complexity_tier,
+            permit_relevance: trade.permit_relevance,
+            scope_items: trade.scope_items,
+            exclusions: trade.exclusions,
+            site_measurements: trade.site_measurements,
+            photo_guidance: trade.photo_asks,
+            geometry_notes: computeGeometry(),
+            municipal_overlay: (isLightNoPermit && !state.showPermitsOverride) ? null : {
+              overlay_id: ov.overlay_id,
+              city: ov.city,
+              state: ov.state,
+              ordinance_or_packet: ov.ordinance_or_packet,
+              checked_on: ov.checked_on,
+              source_urls: ov.source_urls
+            },
+            bidders: ["Bidder A", "Bidder B", "Bidder C"],
+            disclaimer: DATA.default_disclaimer
+          };
+        }
+
+        function downloadFile(name, mime, content) {
+          const blob = new Blob([content], { type: mime });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = name;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+        }
+
+        function renderAll() {
+          const trade = tradesById.get(state.packId) || DATA.trades[0];
+          renderPills("wave23-pills", WAVE23_PIDS);
+          renderPills("exterior-pills", EXTERIOR_PIDS);
+
+          const badges = el("pack-badges");
+          clear(badges);
+          [
+            ["complexity_tier: " + trade.complexity_tier, "badge " + trade.complexity_tier],
+            ["permit_relevance: " + trade.permit_relevance, "badge"],
+            ["job_mode: " + trade.job_mode, "badge"],
+            [trade.has_five_module ? "5-module pack" : "core form pack", "badge"]
+          ].forEach(([txt, cls]) => {
+            const sp = document.createElement("span");
+            sp.className = cls;
+            sp.textContent = txt;
+            badges.appendChild(sp);
+          });
+
+          el("pack-summary").textContent =
+            "Pack ID: " + trade.pack_id + " · Trade slug: " + trade.trade_slug +
+            " · " + trade.question_count + " OHQS v1.15.0 intake questions · " +
+            trade.scope_items.length + " written scope items · " + trade.exclusions.length + " explicit exclusions.";
+
+          addListItems(el("scope-list"), trade.scope_items, "Confirm full written scope before starting work.");
+          addListItems(el("excl-list"), trade.exclusions, "State exclusions in writing before signing.");
+          addListItems(el("meas-list"), trade.site_measurements.concat(trade.variants.map((v) => "Variant: " + v)), "Verify site dimensions on site.");
+          addListItems(el("photo-list"), trade.photo_asks, "Capture clear ground-level, dry-footing exterior photos.");
+
+          renderPermits(trade);
+
+          const tbody = el("bid-matrix-body");
+          clear(tbody);
+          const isLightNoPermit = trade.complexity_tier === "light" || trade.permit_relevance === "none";
+          const rows = [
+            "Written line-item scope matching " + trade.pack_id,
+            "Explicit exclusions & change-order sign-off terms",
+            "Material system variant & brand/spec in writing",
+            "Site cleanup, haul-away & warranty terms"
+          ];
+          if (!isLightNoPermit) {
+            rows.splice(2, 0, "Municipal permit submittal & inspection responsibility");
+          }
+          rows.forEach((label) => {
+            const tr = document.createElement("tr");
+            const td0 = document.createElement("td");
+            td0.textContent = label;
+            tr.appendChild(td0);
+            ["[ ] Included  [ ] Excluded", "[ ] Included  [ ] Excluded", "[ ] Included  [ ] Excluded"].forEach((cell) => {
+              const td = document.createElement("td");
+              td.textContent = cell;
+              tr.appendChild(td);
+            });
+            tbody.appendChild(tr);
+          });
+
+          computeGeometry();
+        }
+
+        const pSel = el("pack-select");
+        DATA.trades.forEach((t) => {
+          const opt = document.createElement("option");
+          opt.value = t.pack_id;
+          opt.textContent = t.pack_id + " (" + t.complexity_tier + " / permit: " + t.permit_relevance + ")";
+          pSel.appendChild(opt);
+        });
+        pSel.value = state.packId;
+        pSel.addEventListener("change", () => {
+          state.packId = pSel.value;
+          state.showPermitsOverride = false;
+          renderAll();
+        });
+
+        const oSel = el("overlay-select");
+        DATA.overlays.forEach((o) => {
+          const opt = document.createElement("option");
+          opt.value = o.overlay_id;
+          opt.textContent = o.city + ", " + o.state + " — " + o.ordinance_or_packet;
+          oSel.appendChild(opt);
+        });
+        oSel.value = state.overlayId;
+        oSel.addEventListener("change", () => {
+          state.overlayId = oSel.value;
+          renderPermits(tradesById.get(state.packId));
+        });
+
+        ["w-len", "w-hgt", "s-sqft", "s-gpm", "st-sqft", "st-thk", "d-len", "d-dep"].forEach((id) => {
+          el(id).addEventListener("input", computeGeometry);
+        });
+
+        el("btn-print").addEventListener("click", () => window.print());
+        el("btn-json").addEventListener("click", () => {
+          const obj = buildExportObject();
+          downloadFile("ohqs-hardscape-scope-" + obj.pack_id + ".json", "application/json", JSON.stringify(obj, null, 2));
+        });
+        el("btn-md").addEventListener("click", () => {
+          const obj = buildExportObject();
+          const lines = [
+            "# " + obj.project_label,
+            "",
+            "- **Standard:** " + obj.standard,
+            "- **Pack ID:** `" + obj.pack_id + "` (`complexity_tier`: `" + obj.complexity_tier + "`, `permit_relevance`: `" + obj.permit_relevance + "`)",
+            "",
+            "## Scope Line Items",
+            ...obj.scope_items.map((s) => "- [ ] " + s),
+            "",
+            "## Explicit Exclusions",
+            ...obj.exclusions.map((e) => "- " + e),
+            "",
+            "## Sizing Notes (Zero Invented Prices)",
+            ...Object.entries(obj.geometry_notes).map(([k, v]) => "- " + k + ": " + v),
+            "",
+            "## Anonymous Bidder Comparison",
+            "| Item | Bidder A | Bidder B | Bidder C |",
+            "| --- | --- | --- | --- |",
+            "| Scope Complete | [ ] | [ ] | [ ] |",
+            "| Exclusions Listed | [ ] | [ ] | [ ] |",
+            "",
+            "---",
+            "_" + obj.disclaimer + "_"
+          ];
+          downloadFile("ohqs-hardscape-scope-" + obj.pack_id + ".md", "text/markdown", lines.join("\n"));
+        });
+        el("btn-csv").addEventListener("click", () => {
+          const obj = buildExportObject();
+          const esc = (v) => '"' + String(v).replace(/"/g, '""') + '"';
+          const rows = [
+            ["section", "item", "bidder_a", "bidder_b", "bidder_c"].join(","),
+            ...obj.scope_items.map((s) => ["scope_item", s, "", "", ""].map(esc).join(",")),
+            ...obj.exclusions.map((e) => ["exclusion", e, "", "", ""].map(esc).join(","))
+          ];
+          downloadFile("ohqs-hardscape-scope-" + obj.pack_id + ".csv", "text/csv", rows.join("\n"));
+        });
+
+        renderAll();
+      })();
+    </script>
+  </body>
+</html>
